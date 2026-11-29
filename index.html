@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#072b28" />
+  <title>MI — Exclusive Clothing Store</title>
+  <style>
+    :root {
+      --bg-main: #061816;
+      --bg-surface: #0c2623;
+      --bg-card: #10322e;
+      --accent-gold: #e5b85c;
+      --accent-gold-soft: rgba(229, 184, 92, 0.16);
+      --text-main: #f4f7f6;
+      --text-muted: #9eb5b0;
+      --border-subtle: rgba(229, 184, 92, 0.24);
+      --danger: #e05a5a;
+      --success: #38b778;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #113b36 0%, var(--bg-main) 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(6, 24, 22, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1.5px solid var(--accent-gold);
+      background: var(--bg-card);
+    }
+
+    .brand-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--accent-gold);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f0c975, #c89532);
+      color: #071917;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent-gold);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-danger {
+      background: rgba(224, 90, 90, 0.18);
+      color: #ff8a8a;
+      border: 1px solid rgba(224, 90, 90, 0.4);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+    }
+
+    .hero {
+      margin: 16px;
+      padding: 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(16, 50, 46, 0.95), rgba(8, 29, 27, 0.98));
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .hero p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .controls {
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .cat-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background: var(--accent-gold);
+      color: #071917;
+      border-color: var(--accent-gold);
+    }
+
+    .grid {
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #081c1a;
+    }
+
+    .card-body {
+      padding: 11px;
+    }
+
+    .card-cat {
+      font-size: 0.7rem;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 3px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .card-price {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      margin-bottom: 8px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 18px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.1rem;
+      color: var(--accent-gold);
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-size: 0.88rem;
+    }
+
+    .preview-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .preview-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .info-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .status-msg {
+      font-size: 0.82rem;
+      margin-top: 6px;
+      color: var(--danger);
+    }
+
+    footer {
+      margin: 24px 16px 0;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    footer strong {
+      color: var(--accent-gold);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-box">
+      <img src="logo.jpg" alt="MI Logo" class="brand-logo" onerror="this.style.display='none'" />
+      <div>
+        <div class="brand-title">MI</div>
+        <div class="brand-sub">নোয়াখালী, সেনবাগ, সেবারহাট উত্তর বাজার</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-outline btn-sm" onclick="installApp()">অ্যাপ ইনস্টল</button>
+      <button class="btn btn-gold btn-sm" id="ownerBtn" onclick="openOwnerModal()">Owner Login</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-badge">MI NEW COLLECTION</div>
+    <h1>MI প্রিমিয়াম ফ্যাশন ও লাইফস্টাইল স্টোর</h1>
+    <p>
+      সহজে পোশাক খুঁজুন, ক্যাটাগরি অনুযায়ী দেখুন এবং সরাসরি WhatsApp-এ অর্ডার করুন।
+      পেমেন্ট সুবিধা: <strong>Cash On</strong>, <strong>Cash In</strong> এবং <strong>bKash (01837321075)</strong>।
+    </p>
+  </section>
+
+  <section class="controls">
+    <input
+      type="text"
+      id="searchInput"
+      class="search-input"
+      placeholder="পোশাক বা প্রোডাক্ট খুঁজুন..."
+      oninput="renderProducts()"
+    />
+    <div class="categories" id="categoryBar"></div>
+  </section>
+
+  <main class="grid" id="productGrid"></main>
+
+  <footer>
+    <strong>MI Store</strong> — ঠিকানা: নোয়াখালী, সেনবাগ, সেবারহাট উত্তর বাজার<br />
+    WhatsApp & bKash: <strong>01837321075</strong> | ডেলিভারি ও পেমেন্ট: <strong>Cash On</strong>, <strong>Cash In</strong>, <strong>bKash</strong>
+  </footer>
+
+  <!-- Owner Login / Control Modal -->
+  <div class="modal-backdrop" id="ownerModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="ownerModalTitle">Owner Control Login</h2>
+        <button class="close-btn" onclick="closeModal('ownerModal')">&times;</button>
+      </div>
+
+      <div id="loginView">
+        <div class="form-group">
+          <label>Owner Email</label>
+          <input type="email" id="ownerEmail" class="form-control" placeholder="mazharulislamfiroz908@gmail.com" />
+        </div>
+        <div class="form-group">
+          <label>Owner Password</label>
+          <input type="password" id="ownerPassword" class="form-control" placeholder="পাসওয়ার্ড লিখুন" />
+        </div>
+        <button class="btn btn-gold" style="width:100%" onclick="verifyOwner()">Login to Owner Panel</button>
+        <div class="status-msg" id="loginError"></div>
+      </div>
+
+      <div id="panelView" style="display:none;">
+        <div class="info-box">
+          লগইন সফল: <strong>mazharulislamfiroz908@gmail.com</strong><br />
+          এখান থেকে শুধুমাত্র আপনি নতুন পণ্য যুক্ত ও মুছে ফেলতে পারবেন।
+        </div>
+
+        <div class="form-group">
+          <label>পণ্যের নাম</label>
+          <input type="text" id="prodName" class="form-control" placeholder="যেমন: MI Premium Panjabi" />
+        </div>
+        <div class="form-group">
+          <label>ক্যাটাগরি</label>
+          <select id="prodCategory" class="form-control">
+            <option value="Panjabi">Panjabi</option>
+            <option value="Shirt">Shirt</option>
+            <option value="T-Shirt">T-Shirt</option>
+            <option value="Combo">Combo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>মূল্য (টাকা)</label>
+          <input type="number" id="prodPrice" class="form-control" placeholder="যেমন: 1250" />
+        </div>
+        <div class="form-group">
+          <label>একাধিক ছবি নির্বাচন করুন</label>
+          <input type="file" id="prodImages" class="form-control" accept="image/*" multiple onchange="handleImagePreview(event)" />
+          <div class="preview-strip" id="thumbPreview"></div>
+        </div>
+        <button class="btn btn-gold" style="width:100%; margin-bottom:10px;" onclick="addProduct()">পণ্য যুক্ত করুন</button>
+        <button class="btn btn-outline" style="width:100%;" onclick="logoutOwner()">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Modal -->
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>MI অর্ডার কনফার্মেশন</h2>
+        <button class="close-btn" onclick="closeModal('orderModal')">&times;</button>
+      </div>
+      <div class="info-box" id="orderSummary"></div>
+      <div class="form-group">
+        <label>আপনার নাম</label>
+        <input type="text" id="custName" class="form-control" placeholder="আপনার পূর্ণ নাম" />
+      </div>
+      <div class="form-group">
+        <label>মোবাইল নম্বর</label>
+        <input type="tel" id="custPhone" class="form-control" placeholder="01XXXXXXXXX" />
+      </div>
+      <div class="form-group">
+        <label>ডেলিভারি ঠিকানা</label>
+        <input type="text" id="custAddress" class="form-control" placeholder="গ্রাম / বাজার / থানা / জেলা" />
+      </div>
+      <div class="form-group">
+        <label>পেমেন্ট পদ্ধতি</label>
+        <select id="payMethod" class="form-control">
+          <option value="Cash On">Cash On</option>
+          <option value="Cash In">Cash In</option>
+          <option value="bKash (01837321075)">bKash (01837321075)</option>
+        </select>
+      </div>
+      <button class="btn btn-gold" style="width:100%" onclick="sendWhatsAppOrder()">WhatsApp-এ অর্ডার পাঠান</button>
+    </div>
+  </div>
+
+  <script>
+    const OWNER_EMAIL = "mazharulislamfiroz908@gmail.com";
+    const OWNER_PASS = "MIFIROZ.2";
+    const WHATSAPP_NUMBER = "8801837321075";
+    const STORE_ADDRESS = "নোয়াখালী, সেনবাগ, সেবারহাট উত্তর বাজার";
+
+    const CATEGORIES = ["All", "Panjabi", "Shirt", "T-Shirt", "Combo"];
+    let selectedCategory = "All";
+    let isOwnerLoggedIn = false;
+    let uploadedImages = [];
+    let selectedProductForOrder = null;
+    let deferredPrompt = null;
+
+    const defaultProducts = [
+      {
+        id: 1,
+        name: "MI Royal Cotton Panjabi",
+        category: "Panjabi",
+        price: 1350,
+        images: ["logo.jpg"]
+      },
+      {
+        id: 2,
+        name: "MI Formal Executive Shirt",
+        category: "Shirt",
+        price: 950,
+        images: ["logo.jpg"]
+      },
+      {
+        id: 3,
+        name: "MI Premium Drop Shoulder Tee",
+        category: "T-Shirt",
+        price: 650,
+        images: ["logo.jpg"]
+      }
+    ];
+
+    function getProducts() {
+      const saved = localStorage.getItem("mi_store_products");
+      if (!saved) {
+        localStorage.setItem("mi_store_products", JSON.stringify(defaultProducts));
+        return defaultProducts;
+      }
+      return JSON.parse(saved);
+    }
+
+    function saveProducts(list) {
+      localStorage.setItem("mi_store_products", JSON.stringify(list));
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("categoryBar");
+      bar.innerHTML = CATEGORIES.map(
+        (cat) => `
+          <button class="cat-pill ${selectedCategory === cat ? "active" : ""}" onclick="selectCat('${cat}')">
+            ${cat}
+          </button>
+        `
+      ).join("");
+    }
+
+    function selectCat(cat) {
+      selectedCategory = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("productGrid");
+      const products = getProducts().filter((item) => {
+        const matchCat = selectedCategory === "All" || item.category === selectedCategory;
+        const matchQuery =
+          item.name.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (products.length === 0) {
+        grid.innerHTML = `<div class="info-box" style="grid-column:1/-1;">কোনো পণ্য পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      grid.innerHTML = products
+        .map((p) => {
+          const imgSrc = (p.images && p.images[0]) || "logo.jpg";
+          return `
+            <div class="card">
+              <img src="${imgSrc}" alt="${p.name}" class="card-img" onerror="this.src='logo.jpg'" />
+              <div class="card-body">
+                <div class="card-cat">${p.category}</div>
+                <div class="card-title">${p.name}</div>
+                <div class="card-price">৳ ${p.price}</div>
+                <div class="card-actions">
+                  <button class="btn btn-gold btn-sm" onclick="openOrderModal(${p.id})">অর্ডার করুন</button>
+                  ${
+                    isOwnerLoggedIn
+                      ? `<button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">ডিলিট</button>`
+                      : ""
+                  }
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function openOwnerModal() {
+      document.getElementById("loginError").textContent = "";
+      document.getElementById("loginView").style.display = isOwnerLoggedIn ? "none" : "block";
+      document.getElementById("panelView").style.display = isOwnerLoggedIn ? "block" : "none";
+      document.getElementById("ownerModal").classList.add("open");
+    }
+
+    function verifyOwner() {
+      const email = document.getElementById("ownerEmail").value.trim();
+      const pass = document.getElementById("ownerPassword").value;
+      if (email === OWNER_EMAIL && pass === OWNER_PASS) {
+        isOwnerLoggedIn = true;
+        document.getElementById("ownerBtn").textContent = "Owner Panel";
+        document.getElementById("loginView").style.display = "none";
+        document.getElementById("panelView").style.display = "block";
+        renderProducts();
+      } else {
+        document.getElementById("loginError").textContent = "ইমেইল বা পাসওয়ার্ড সঠিক নয়!";
+      }
+    }
+
+    function logoutOwner() {
+      isOwnerLoggedIn = false;
+      document.getElementById("ownerBtn").textContent = "Owner Login";
+      document.getElementById("ownerEmail").value = "";
+      document.getElementById("ownerPassword").value = "";
+      closeModal("ownerModal");
+      renderProducts();
+    }
+
+    function handleImagePreview(event) {
+      const files = Array.from(event.target.files || []);
+      uploadedImages = [];
+      const preview = document.getElementById("thumbPreview");
+      preview.innerHTML = "";
+
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          uploadedImages.push(e.target.result);
+          const img = document.createElement("img");
+          img.src = e.target.result;
+          img.className = "preview-thumb";
+          preview.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function addProduct() {
+      if (!isOwnerLoggedIn) return;
+      const name = document.getElementById("prodName").value.trim();
+      const category = document.getElementById("prodCategory").value;
+      const price = Number(document.getElementById("prodPrice").value);
+
+      if (!name || !price) {
+        alert("পণ্যের নাম ও মূল্য লিখুন।");
+        return;
+      }
+
+      const list = getProducts();
+      list.unshift({
+        id: Date.now(),
+        name,
+        category,
+        price,
+        images: uploadedImages.length > 0 ? uploadedImages : ["logo.jpg"]
+      });
+
+      saveProducts(list);
+      document.getElementById("prodName").value = "";
+      document.getElementById("prodPrice").value = "";
+      document.getElementById("prodImages").value = "";
+      document.getElementById("thumbPreview").innerHTML = "";
+      uploadedImages = [];
+
+      renderProducts();
+      closeModal("ownerModal");
+    }
+
+    function deleteProduct(id) {
+      if (!isOwnerLoggedIn) return;
+      const updated = getProducts().filter((item) => item.id !== id);
+      saveProducts(updated);
+      renderProducts();
+    }
+
+    function openOrderModal(id) {
+      const prod = getProducts().find((item) => item.id === id);
+      if (!prod) return;
+      selectedProductForOrder = prod;
+      document.getElementById("orderSummary").innerHTML = `
+        <strong>পণ্য:</strong> ${prod.name} (${prod.category})<br />
+        <strong>মূল্য:</strong> ৳ ${prod.price}<br />
+        <strong>শোরুম:</strong> ${STORE_ADDRESS}<br />
+        <strong>bKash / WhatsApp:</strong> 01837321075
+      `;
+      document.getElementById("orderModal").classList.add("open");
+    }
+
+    function sendWhatsAppOrder() {
+      if (!selectedProductForOrder) return;
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const payment = document.getElementById("payMethod").value;
+
+      if (!name || !phone || !address) {
+        alert("নাম, মোবাইল নম্বর এবং ঠিকানা লিখুন।");
+        return;
+      }
+
+      const message =
+        `নতুন MI অর্ডার:\n` +
+        `পণ্য: ${selectedProductForOrder.name}\n` +
+        `মূল্য: ৳${selectedProductForOrder.price}\n` +
+        `পেমেন্ট: ${payment}\n` +
+        `ক্রেতা: ${name}\n` +
+        `ফোন: ${phone}\n` +
+        `ঠিকানা: ${address}\n` +
+        `স্টোর: ${STORE_ADDRESS}`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    function installApp() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt = null;
+      } else {
+        alert("ব্রাউজারের মেনু (⋮) থেকে 'Add to Home screen' সিলেক্ট করে MI অ্যাপটি ইনস্টল করুন।");
+      }
+    }
+
+    renderCategories();
+    renderProducts();
+  </script>
+</body>
+</html>
